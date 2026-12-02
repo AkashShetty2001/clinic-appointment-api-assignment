@@ -1,0 +1,3 @@
+ALTER TABLE department MODIFY id BIGINT AUTO_INCREMENT;
+ALTER TABLE department ADD COLUMN deleted_at TIMESTAMP NULL;
+ALTER TABLE department ADD CONSTRAINT uk_department_name UNIQUE (name);
