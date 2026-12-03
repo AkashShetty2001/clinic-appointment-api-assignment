@@ -1,9 +1,6 @@
 package com.Assignment.clinicManagement.schema;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
@@ -28,5 +25,9 @@ public class Doctor extends User{
     @Column(name = "doctor_status",nullable = false)
     @Enumerated(value = jakarta.persistence.EnumType.STRING)
     private DoctorStatus doctorStatus;
+
+    @JoinColumn(name = "department_id",nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY,optional = false)
+    private Department departmentId;
 
 }
